@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLS — Health League Society | Plano do Projeto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --royal-deep:#0A1740;
+    --royal:#1B2E6B;
+    --royal-bright:#3453A4;
+    --silver:#C7CDD9;
+    --silver-soft:#E7E9EF;
+    --platinum-bg:#F5F6F9;
+    --white:#FFFFFF;
+    --ink:#12172B;
+    --ink-soft:#535A70;
+    --line:#D7DBE4;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--platinum-bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--royal); color:var(--white);}
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+    color:var(--royal-deep);
+  }
+
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.06em;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--royal-bright);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    display:inline-block;
+    width:26px;
+    height:1px;
+    background:var(--royal-bright);
+  }
+
+  /* ---------- NAV ---------- */
+  header.topnav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,23,64,.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(199,205,217,.25);
+  }
+  .topnav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:14px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--white);
+    letter-spacing:.02em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-mark{
+    width:9px;height:9px;
+    border:1px solid var(--silver);
+    transform:rotate(45deg);
+    display:inline-block;
+  }
+  nav.navlinks{
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+  }
+  nav.navlinks a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--silver);
+    text-decoration:none;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+    transition:.2s;
+  }
+  nav.navlinks a:hover, nav.navlinks a.active{
+    color:var(--white);
+    border-bottom-color:var(--silver);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--royal-deep);
+    color:var(--white);
+    padding:96px 32px 64px;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(199,205,217,.06) 0px, rgba(199,205,217,.06) 1px, transparent 1px, transparent 46px),
+      repeating-linear-gradient(25deg, rgba(199,205,217,.045) 0px, rgba(199,205,217,.045) 1px, transparent 1px, transparent 46px);
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; max-width:820px; margin:0 auto; }
+  .hero .eyebrow{ justify-content:center; color:var(--silver); }
+  .hero .eyebrow::before, .hero .eyebrow::after{ content:""; width:26px; height:1px; background:var(--silver); }
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(34px,5vw,56px);
+    line-height:1.08;
+    margin-bottom:18px;
+  }
+  .hero p.lede{
+    color:var(--silver);
+    font-size:17px;
+    max-width:560px;
+    margin:0 auto 44px;
+  }
+  .hero-stats{
+    display:flex;
+    justify-content:center;
+    gap:0;
+    border-top:1px solid rgba(199,205,217,.25);
+    border-bottom:1px solid rgba(199,205,217,.25);
+    padding:26px 0;
+    flex-wrap:wrap;
+  }
+  .hero-stat{
+    padding:0 34px;
+    border-left:1px solid rgba(199,205,217,.25);
+  }
+  .hero-stat:first-child{ border-left:none; }
+  .hero-stat .num{
+    font-family:'Fraunces',serif;
+    font-size:28px;
+    color:var(--white);
+    display:block;
+  }
+  .hero-stat .lbl{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--silver);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    max-width:1180px;
+    margin:0 auto;
+    padding:88px 32px;
+  }
+  section.alt{ background:var(--white); }
+  section.alt-wrap{ background:var(--white); }
+  .section-head{ margin-bottom:44px; max-width:720px; }
+  .section-head h2{ font-size:32px; margin-bottom:14px; }
+  .section-head p{ color:var(--ink-soft); font-size:15.5px; }
+
+  hr.rule{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:0;
+  }
+
+  /* ---------- VISÃO GERAL ---------- */
+  .visao-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .visao-text p{ color:var(--ink-soft); font-size:15.5px; margin-bottom:22px;}
+  .visao-list{ list-style:none; margin:0; padding:0; }
+  .visao-list li{
+    padding:16px 0;
+    border-top:1px solid var(--line);
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .visao-list li:last-child{ border-bottom:1px solid var(--line); }
+  .visao-list .tag{
+    display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--royal-bright);
+    margin-bottom:6px;
+  }
+
+  /* ---------- OPERACIONAL ---------- */
+  .op-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .op-card{
+    background:var(--white);
+    padding:26px 24px;
+  }
+  .op-card .valor{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    color:var(--royal-deep);
+    margin:8px 0 10px;
+  }
+  .op-card p{ font-size:13.5px; color:var(--ink-soft); margin:0; }
+  .status-pill{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border:1px solid currentColor;
+  }
+  .status-pill.confirmado{ color:var(--royal-bright); }
+  .status-pill.pendente{ color:var(--ink-soft); }
+
+  /* ---------- EQUIPE / DEMANDAS ---------- */
+  .equipe-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:36px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .equipe-toolbar .contagem{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+  }
+  .equipe-toolbar .contagem b{ color:var(--royal-deep); }
+
+  .equipe-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:28px;
+  }
+  .pessoa-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-top:3px solid var(--royal);
+    padding:28px 26px 24px;
+    display:flex;
+    flex-direction:column;
+  }
+  .pessoa-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .avatar{
+    width:46px;height:46px;
+    border-radius:50%;
+    border:1px solid var(--silver);
+    background:var(--royal-deep);
+    color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    flex-shrink:0;
+  }
+  .pessoa-nome{ font-size:18px; }
+  .pessoa-frente{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--royal-bright);
+    margin-top:3px;
+  }
+  .pessoa-card h4.sub{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:18px 0 10px;
+    font-weight:500;
+  }
+  .resp-list{ list-style:none; margin:0 0 6px; padding:0; }
+  .resp-list li{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    padding-left:14px;
+    position:relative;
+    margin-bottom:7px;
+  }
+  .resp-list li::before{
+    content:"";
+    position:absolute; left:0; top:7px;
+    width:6px;height:1px;
+    background:var(--silver);
+  }
+  .demanda-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:9px 0;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--ink);
+  }
+  .demanda-row span.txt{ flex:1; }
+  select.status-select{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    border:1px solid var(--silver);
+    background:var(--platinum-bg);
+    color:var(--ink-soft);
+    padding:5px 8px;
+    border-radius:var(--radius);
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  select.status-select.st-andamento{ background:var(--royal-bright); color:var(--white); border-color:var(--royal-bright); }
+  select.status-select.st-concluido{ background:var(--royal-deep); color:var(--white); border-color:var(--royal-deep); }
+
+  /* ---------- TIMELINE ETAPAS ---------- */
+  .timeline{ position:relative; padding-left:52px; }
+  .timeline::before{
+    content:"";
+    position:absolute; left:17px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .etapa{ position:relative; padding-bottom:38px; }
+  .etapa:last-child{ padding-bottom:0; }
+  .etapa-node{
+    position:absolute; left:-52px; top:0;
+    width:35px;height:35px;
+    border:1px solid var(--royal);
+    background:var(--white);
+    color:var(--royal-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+  }
+  .etapa-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:8px;}
+  .etapa-head h4{ font-family:'Fraunces',serif; font-size:17px; color:var(--royal-deep); }
+  .etapa-resp{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--royal-bright);
+  }
+  .etapa ul{ margin:0; padding-left:16px; }
+  .etapa li{ font-size:13.5px; color:var(--ink-soft); margin-bottom:5px; }
+
+  /* ---------- RESUMO TABLE ---------- */
+  table.resumo{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  table.resumo th{
+    background:var(--royal-deep);
+    color:var(--white);
+    text-align:left;
+    padding:12px 16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  table.resumo td{
+    padding:13px 16px;
+    border-bottom:1px solid var(--line);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  table.resumo tr:nth-child(even) td{ background:var(--platinum-bg); }
+  table.resumo td.quando{ color:var(--royal-deep); font-weight:600; white-space:nowrap; }
+
+  /* ---------- GANTT ---------- */
+  .gantt-scroll{ overflow-x:auto; border:1px solid var(--line); }
+  table.gantt{ border-collapse:collapse; width:100%; min-width:1100px; font-size:12px; }
+  table.gantt th{
+    background:var(--royal-deep);
+    color:var(--white);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:500;
+    padding:10px 8px;
+    text-align:center;
+    white-space:nowrap;
+  }
+  table.gantt th:first-child{ text-align:left; }
+  table.gantt td{
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+    padding:0;
+    height:38px;
+    text-align:center;
+  }
+  table.gantt td.taskname{
+    text-align:left;
+    padding:9px 12px;
+    font-size:12.5px;
+    color:var(--ink);
+    white-space:nowrap;
+    background:var(--white);
+  }
+  tr:nth-child(even) td.taskname{ background:var(--platinum-bg); }
+  .bar{ height:14px; margin:auto; background:var(--royal); }
+  .bar.light{ background:var(--silver); }
+  .gantt-legend{
+    display:flex; gap:22px; align-items:center; margin-top:16px;
+    font-size:12.5px; color:var(--ink-soft); flex-wrap:wrap;
+  }
+  .legend-swatch{ display:inline-block; width:16px; height:10px; margin-right:6px; vertical-align:middle;}
+
+  /* ---------- DIA A DIA (accordion) ---------- */
+  .dia-item{ border-bottom:1px solid var(--line); }
+  .dia-item summary{
+    cursor:pointer;
+    list-style:none;
+    padding:18px 4px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .dia-item summary::-webkit-details-marker{ display:none; }
+  .dia-summary-left{ display:flex; align-items:baseline; gap:18px; }
+  .dia-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:var(--royal-deep);
+    background:var(--silver-soft);
+    padding:4px 10px;
+    min-width:96px;
+    text-align:center;
+  }
+  .dia-resp{ font-size:13px; color:var(--ink-soft); }
+  .dia-toggle{
+    font-family:'JetBrains Mono',monospace;
+    font-size:16px;
+    color:var(--royal-bright);
+    width:18px; text-align:center;
+  }
+  .dia-item[open] .dia-toggle{ transform:rotate(45deg); }
+  .dia-body{
+    padding:0 4px 26px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .dia-col h5{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--royal-bright);
+    margin-bottom:10px;
+  }
+  .dia-col ul{ margin:0; padding-left:16px; }
+  .dia-col li{ font-size:13.5px; color:var(--ink-soft); margin-bottom:7px; }
+  .dia-col.thaina{
+    border-left:2px solid var(--royal);
+    padding-left:22px;
+  }
+  .dia-col.thaina li{ color:var(--ink); }
+
+  /* ---------- PENDÊNCIAS ---------- */
+  .pend-list{ list-style:none; margin:0; padding:0; counter-reset:pend; }
+  .pend-list li{
+    counter-increment:pend;
+    display:flex;
+    gap:18px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  .pend-list li:last-child{ border-bottom:1px solid var(--line); }
+  .pend-list li::before{
+    content:counter(pend, decimal-leading-zero);
+    font-family:'JetBrains Mono',monospace;
+    color:var(--royal-bright);
+    font-size:13px;
+    flex-shrink:0;
+    width:24px;
+  }
+  .pend-list li span{ font-size:14.5px; color:var(--ink-soft); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--royal-deep);
+    color:var(--silver);
+    padding:44px 32px;
+    text-align:center;
+  }
+  footer p{ font-size:12.5px; max-width:680px; margin:0 auto; line-height:1.7; color:rgba(199,205,217,.8); }
+  footer .brand{ justify-content:center; margin-bottom:16px; }
+
+  @media (max-width:860px){
+    .visao-grid{ grid-template-columns:1fr; }
+    .dia-body{ grid-template-columns:1fr; }
+    nav.navlinks{ display:none; }
+    section{ padding:64px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="brand-mark"></span>HLS</div>
+    <nav class="navlinks">
+      <a href="#visao">Visão Geral</a>
+      <a href="#operacional">Operacional</a>
+      <a href="#equipe">Equipe &amp; Demandas</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#gantt">Gantt</a>
+      <a href="#dia-a-dia">Dia a Dia</a>
+      <a href="#pendencias">Pendências</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Health League Society</p>
+    <h1>Plano do projeto e gestão de demandas da comunidade HLS</h1>
+    <p class="lede">Hub de educação, negócios e vantagens comerciais para médicos, estruturado pela Foco em parceria com o Dr. Rafael.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">15/07</span><span class="lbl">Live de lançamento, 19h</span></div>
+      <div class="hero-stat"><span class="num">2.000</span><span class="lbl">Meta de membros</span></div>
+      <div class="hero-stat"><span class="num">200</span><span class="lbl">Meta de entrada na Live</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="visao">
+  <div class="section-head">
+    <p class="eyebrow">Visão Geral</p>
+    <h2>O ecossistema HLS</h2>
+    <p>Panorama institucional do projeto, para orientar médicos investidores e a equipe responsável pela execução.</p>
+  </div>
+  <div class="visao-grid">
+    <div class="visao-text" id="visao-text"></div>
+    <ul class="visao-list" id="visao-objetivos"></ul>
+  </div>
+</section>
+
+<section id="operacional" class="alt">
+  <div class="section-head">
+    <p class="eyebrow">Dados Operacionais</p>
+    <h2>Operação e investimento</h2>
+    <p>Informações internas de execução, incluídas para dar total transparência sobre o estágio de cada frente.</p>
+  </div>
+  <div class="op-grid" id="op-grid"></div>
+</section>
+
+<section id="equipe">
+  <div class="section-head">
+    <p class="eyebrow">Gestão de Demandas</p>
+    <h2>Equipe e responsabilidades</h2>
+    <p>Cada card reúne as responsabilidades da pessoa e as demandas ativas do projeto. O status é editável e serve como painel de acompanhamento.</p>
+  </div>
+  <div class="equipe-toolbar">
+    <span class="contagem" id="equipe-contagem"></span>
+    <span class="mono" style="font-size:11px;color:var(--ink-soft);">Clique no status de cada demanda para atualizar</span>
+  </div>
+  <div class="equipe-grid" id="equipe-grid"></div>
+</section>
+
+<section id="cronograma" class="alt">
+  <div class="section-head">
+    <p class="eyebrow">Execução</p>
+    <h2>Cronograma sequencial</h2>
+    <p>As dezessete etapas do projeto, em ordem cronológica, do desenvolvimento inicial ao pós-lançamento.</p>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section id="resumo">
+  <div class="section-head">
+    <p class="eyebrow">Marcos</p>
+    <h2>Cronograma-resumo</h2>
+    <p>As datas confirmadas na reunião de alinhamento, com o que acontece em cada uma.</p>
+  </div>
+  <table class="resumo" id="resumo-table"></table>
+</section>
+
+<section id="gantt" class="alt">
+  <div class="section-head">
+    <p class="eyebrow">Visão Consolidada</p>
+    <h2>Cronograma Gantt</h2>
+    <p>Do dia 1 ao dia 29. As datas em destaque — dia 7, 8, 13, 15, 22 e 29 — foram confirmadas na reunião; os demais intervalos são uma organização proposta para cumprir esses prazos e devem ser validados com a equipe.</p>
+  </div>
+  <div class="gantt-scroll">
+    <table class="gantt" id="gantt-table"></table>
+  </div>
+  <div class="gantt-legend">
+    <span><span class="legend-swatch" style="background:var(--royal);"></span>período confirmado de execução</span>
+    <span><span class="legend-swatch" style="background:var(--silver);"></span>data alternativa (dia 29, caso a 2ª Live não ocorra no dia 22)</span>
+  </div>
+</section>
+
+<section id="dia-a-dia">
+  <div class="section-head">
+    <p class="eyebrow">Detalhamento</p>
+    <h2>Dia a dia da operação</h2>
+    <p>Tarefas de cada frente, responsável direto e as ações de acompanhamento da Thaína como account manager. Clique em cada dia para expandir.</p>
+  </div>
+  <div id="dia-a-dia-list"></div>
+</section>
+
+<section id="pendencias" class="alt">
+  <div class="section-head">
+    <p class="eyebrow">Atenção</p>
+    <h2>Pontos em aberto</h2>
+    <p>Decisões ainda não fechadas na reunião. Recomenda-se alinhar cada uma antes da execução, para evitar retrabalho.</p>
+  </div>
+  <ul class="pend-list" id="pend-list"></ul>
+</section>
+
+<footer>
+  <div class="brand"><span class="brand-mark"></span>HLS — Health League Society</div>
+  <p>Documento gerado a partir do plano de ação HLS e da transcrição da reunião de alinhamento de 02 de julho de 2026. O Marquinhos passou a responder pela execução dos disparos via API oficial e pela aprovação do número, função antes associada ao Portela. Datas sem confirmação explícita na reunião são propostas de organização e devem ser validadas com a equipe antes da execução.</p>
+</footer>
+
+<script>
+const DATA = {
+  visao: {
+    texto: "A HLS (Health League Society) é o ecossistema de educação e negócios que a Foco está estruturando para médicos e outras especialidades da saúde, inspirado no modelo de ecossistema por categorias (Platinum, Gold, Silver e Bronze) já consolidado no mercado. O primeiro passo dessa construção é a formação de uma comunidade no WhatsApp, alimentada por uma Live de lançamento.",
+    objetivos: [
+      {tag:"Primeira Live", texto:"Não haverá venda de mentoria ou conteúdo educacional aprofundado — o tema é conduzido pelo Dr. Rafael, com menção sutil a produtos e condições especiais."},
+      {tag:"Segunda Live", texto:"O tema será definido por enquete de votação ao público, aumentando o engajamento e a receptividade."},
+      {tag:"Pós-lançamento", texto:"A continuidade do crescimento da comunidade passa a depender de divulgação orgânica no WhatsApp e no Instagram."},
+      {tag:"Público-alvo", texto:"Perfil de saúde e alta performance (HoF), conforme definido na etapa de planejamento."}
+    ]
+  },
+
+  operacional: [
+    {label:"Verba operacional", valor:"R$ 3.000,00", detalhe:"Aporte confirmado do Edson, destinado a tráfego pago e disparos.", status:"confirmado"},
+    {label:"Disparo via API oficial", valor:"A confirmar: Foco (Marquinhos) ou Edson", detalhe:"A aprovação do número junto à API oficial pode levar até 30 dias, dependendo do número escolhido.", status:"pendente"},
+    {label:"Plataforma da Live", valor:"YouTube + OBS Studio (sugestão)", detalhe:"Recomendada por ficar gravada e não ter limite de sala como o Google Meet; confirmação final em aberto.", status:"pendente"},
+    {label:"Conta do YouTube da comunidade", valor:"Configuração pelo Marquinhos", detalhe:"Falta validar se uma conta nova permite realizar Live imediatamente.", status:"pendente"}
+  ],
+
+  equipe: [
+    {
+      nome:"Felipe", frente:"Liderança Geral", iniciais:"F",
+      responsabilidades:["Coordenação geral do projeto.", "Escrita do texto institucional da comunidade."],
+      demandas:[
+        "Coordenar o projeto de ponta a ponta",
+        "Escrever o texto institucional da comunidade na Landing Page",
+        "Veicular o tráfego inicial pelo perfil pessoal",
+        "Consolidar o checklist no prazo final de alinhamento (dia 7)"
+      ]
+    },
+    {
+      nome:"Ana Luisa Moutinho", frente:"API Oficial / Transmissão / Tráfego / Copy", iniciais:"AL",
+      responsabilidades:[
+        "Alinhamento com Marquinhos sobre a API oficial do WhatsApp.",
+        "Apoio técnico em transmissão (YouTube + OBS Studio).",
+        "Planejamento e operacionalização de tráfego.",
+        "Roteirização da Live e das mensagens automáticas.",
+        "Testes técnicos de visibilidade de participantes no grupo/comunidade do WhatsApp.",
+        "Copys e criativos para disparos na base."
+      ],
+      demandas:[
+        "Alinhar com Marquinhos a aprovação do número para a API oficial",
+        "Planejar e operacionalizar as campanhas de tráfego pago",
+        "Roteirizar a estrutura da Live",
+        "Roteirizar a cadência de mensagens automáticas",
+        "Validar tecnicamente a visibilidade de participantes no grupo",
+        "Escrever os copys de disparo para a base",
+        "Estruturar a Landing Page",
+        "Definir, com Marquinhos, a plataforma técnica da Live",
+        "Acompanhar a divulgação inicial no dia 8"
+      ]
+    },
+    {
+      nome:"Beatriz Marques", frente:"Estrutura da Live / Suporte", iniciais:"B",
+      responsabilidades:["Alinhamento da estrutura da Live com Marquinhos.", "Aplicação de enquete interna para formar a equipe de suporte."],
+      demandas:[
+        "Alinhar a estrutura da Live com Marquinhos",
+        "Aplicar a enquete interna do dia 13 para formar a equipe de suporte"
+      ]
+    },
+    {
+      nome:"Gustavo Elian", frente:"Identidade Visual / Criativos", iniciais:"G",
+      responsabilidades:[
+        "Execução simples da identidade visual (nome estilizado, tom azul royal).",
+        "Criativos para tráfego.",
+        "Criativos para LP.",
+        "Estilização da apresentação que será fornecida pelo Dr. Rafael.",
+        "Criativos para disparos da base."
+      ],
+      demandas:[
+        "Executar a identidade visual da comunidade",
+        "Criar os materiais visuais para o tráfego pago",
+        "Criar os materiais visuais da Landing Page",
+        "Estilizar a apresentação de slides do Dr. Rafael",
+        "Criar os materiais visuais para os disparos da base",
+        "Criar a imagem de divulgação do Webinar"
+      ]
+    },
+    {
+      nome:"Thaina Magalhaes", frente:"Organização / Ponto Focal — Account Manager", iniciais:"T",
+      responsabilidades:[
+        "Organização e registro das decisões da reunião.",
+        "Ponto focal de comunicação com o Dr. Rafael e o Edson.",
+        "Solicitações de informações e demais comunicações."
+      ],
+      demandas:[
+        "Centralizar a comunicação no grupo Foco + Dr. Rafael",
+        "Solicitar e cobrar a foto e o currículo do Dr. Rafael",
+        "Acompanhar o recebimento da lista de leads do grupo médico do Dr. Rafael",
+        "Manter o checklist interno de materiais atualizado",
+        "Confirmar a disponibilidade do Dr. Rafael para a Live teste e para a segunda Live",
+        "Acompanhar as métricas de entrada na comunidade e reportar ao grupo do cliente",
+        "Acompanhar a Live oficial ao vivo",
+        "Consolidar os resultados pós-live e apresentar ao cliente"
+      ]
+    },
+    {
+      nome:"Dr. Rafael", frente:"Conteúdo / Speaker", iniciais:"DR",
+      responsabilidades:[
+        "Criação do conteúdo dos slides.",
+        "Gravação dos vídeos para a cadência de mensagens automáticas.",
+        "Condução da Live como speaker.",
+        "Envio de foto para os materiais de divulgação.",
+        "Extração dos contatos do seu grupo médico."
+      ],
+      demandas:[
+        "Criar o conteúdo dos slides da apresentação",
+        "Gravar os vídeos para a cadência de mensagens automáticas",
+        "Enviar a foto para os materiais de divulgação",
+        "Enviar o currículo e a bio para os textos institucionais",
+        "Extrair e enviar a lista de contatos do seu grupo médico",
+        "Confirmar presença na Live teste do dia 13",
+        "Conduzir a Live oficial de lançamento",
+        "Definir disponibilidade para a segunda Live"
+      ]
+    },
+    {
+      nome:"Edson", frente:"Verba / Produtos", iniciais:"E",
+      responsabilidades:[
+        "Aporte da verba operacional de tráfego e disparos.",
+        "Fornecimento de informações sobre produtos e condições especiais divulgadas na Live.",
+        "Decisão sobre quem realiza o disparo pela API oficial."
+      ],
+      demandas:[
+        "Realizar o aporte de R$ 3.000,00 para tráfego e disparos",
+        "Fornecer as informações sobre produtos e condições especiais da Live",
+        "Decidir quem executa o disparo pela API oficial"
+      ]
+    },
+    {
+      nome:"Marquinhos", frente:"Estrutura Técnica / Disparos (a confirmar)", iniciais:"M",
+      responsabilidades:[
+        "Estruturação técnica da Live (posição de câmera, transmissão, overlays).",
+        "Criação e configuração da conta do YouTube da comunidade.",
+        "Execução dos disparos pela API oficial do WhatsApp (a confirmar).",
+        "Suporte na aprovação do número utilizado."
+      ],
+      demandas:[
+        "Estruturar tecnicamente a Live (câmera, transmissão, overlays)",
+        "Criar e configurar a conta do YouTube da comunidade",
+        "Alinhar com Ana Luisa a aprovação do número para a API oficial",
+        "Executar os disparos pela API oficial, quando confirmado",
+        "Participar da Live teste do dia 13",
+        "Resolver os ajustes técnicos identificados após o teste (dia 14)"
+      ]
+    }
+  ],
+
+  etapas: [
+    {titulo:"Desenvolvimento da estrutura da Live", resp:"Ana Luisa (Foco)", itens:["Definir a condução: abertura, fala inicial de apresentação dos envolvidos, trilha sonora de fundo e roteirização completa até a entrada do speaker (Dr. Rafael)."]},
+    {titulo:"Criação da comunidade no WhatsApp", resp:"Foco", itens:["Criar a comunidade com o nome HLS, mantendo, por enquanto, restrição de visualização apenas para administradores.","Validar tecnicamente se a criação de um grupo dentro da comunidade expõe a lista de participantes — teste sob responsabilidade da Ana Luisa, já que a base de contatos é o principal ativo do projeto."]},
+    {titulo:"Criação e edição da apresentação de slides", resp:"Dr. Rafael (conteúdo) e Gustavo (estilização visual)", itens:["Dr. Rafael desenvolve o conteúdo da apresentação.","Gustavo realiza apenas o ajuste de identidade visual (fundo, logo e paleta de cores), sem necessidade de reformular o conteúdo.","Um responsável do time (CS) deve acompanhar e cobrar o andamento dessa entrega junto ao Dr. Rafael."]},
+    {titulo:"Criação da imagem de divulgação do Webinar", resp:"Foco", itens:["Seguir a linha de referências já levantadas, com uma capa contendo foto do Dr. Rafael, tema, data e horário."]},
+    {titulo:"Criação da Landing Page (LP)", resp:"Felipe (texto) e Ana Luisa (estrutura)", itens:["Primeira seção: apresentação específica da Live (capa com foto do Dr. Rafael, tema, data e horário).","Segunda seção: apresentação da comunidade HLS, com texto institucional, informações sobre o speaker e perguntas frequentes.","Campo de segmentação: ao marcar \"médico\", exibir campo para CRM; ao marcar \"outras especialidades\", exibir campo para registro no conselho de classe.","Direcionamento automático para a comunidade correta — caso não seja tecnicamente viável, todos os cadastros seguem para uma única comunidade.","Criativos visuais da LP sob apoio do Gustavo."]},
+    {titulo:"Planejamento de tráfego", resp:"Ana Luisa (Foco)", itens:["Veiculação inicial pelo perfil pessoal do Felipe, por ser um perfil mais neutro para esse tipo de campanha.","Uso de lookalike a partir da base de leads já existente da Foco, complementada por eventual base adicional compartilhada pelo grupo.","Verba operacional confirmada: aporte de R$ 3.000,00 por parte do Edson, destinado a tráfego pago e disparos.","Criativos de tráfego sob apoio do Gustavo."]},
+    {titulo:"Operacionalização do tráfego", resp:"Ana Luisa (Foco) · Inserção de verba: Edson", itens:["Ana Luisa assume a configuração e o acompanhamento das campanhas; Edson realiza a inserção da verba."]},
+    {titulo:"Definição e execução do disparo via API oficial", resp:"A confirmar entre Foco e Edson", itens:["Falta confirmar se o disparo será feito pela própria base do Edson (executado por ele) ou pela Foco, com número próprio dedicado para esse fim.","Caso a Foco realize o disparo, deve ser usado um número que não é de uso convencional da agência, já que a conversão para API oficial compromete o número para outros usos.","Ana Luisa fica responsável por alinhar com o Marquinhos a aprovação do número — atenção ao prazo, que pode levar até 30 dias.","Dr. Rafael fará, com orientação simples, a extração dos contatos do seu grupo médico para viabilizar o disparo pela sua base.","Marquinhos é quem executa os disparos pela API oficial, quando confirmado."]},
+    {titulo:"Criação do conteúdo para mensagens automáticas da comunidade", resp:"Dr. Rafael (gravação) e Ana Luisa (roteirização)", itens:["Definir a cadência de conteúdo do dia 1 até a data da Live: vídeos do Dr. Rafael, fotos específicas e textos de apoio."]},
+    {titulo:"Criação das mensagens para o grupo durante a Live", resp:"Ana Luisa (copy) · Informações de produtos: Edson", itens:["Elaborar os textos com link e condição exclusiva de cada produto ou tecnologia mencionado pelo Dr. Rafael durante a fala.","Edson fornece antecipadamente as informações sobre os produtos e as condições especiais que serão divulgadas.","Criativos de apoio para os disparos da base sob responsabilidade do Gustavo."]},
+    {titulo:"Definição da plataforma e estrutura técnica da Live", resp:"Ana Luisa e Marquinhos", itens:["Plataforma sugerida: YouTube, com integração via OBS Studio — recomendada por já ficar gravada e não ter limitação de sala como o Google Meet; confirmação final em aberto.","Marquinhos cria e configura a conta do YouTube da comunidade — validar se uma conta nova permite realizar Live imediatamente.","Alinhar com o Dr. Rafael (que estará em Belo Horizonte) a posição de câmera e a estrutura de transmissão."]},
+    {titulo:"Formação da equipe de suporte para a Live", resp:"Beatriz", itens:["Aplicar enquete interna no dia 13 para identificar quem participará como suporte durante a Live.","Função do suporte: gerar volume de perguntas e comentários direcionados, além de disparar os links de desconto no grupo no momento em que o Dr. Rafael mencionar cada produto."]},
+    {titulo:"Live teste interna", resp:"Dia 13 à noite · Dr. Rafael e Marquinhos", itens:["Teste da estrutura técnica com Dr. Rafael e Marquinhos, validando posição de câmera e transmissão antes do lançamento oficial."]},
+    {titulo:"Início da divulgação", resp:"Dia 8 · Ana Luisa e Edson", itens:["Disparo inicial para a base do Edson/Rafael com o link da comunidade e início simultâneo do tráfego pago."]},
+    {titulo:"Live oficial de lançamento", resp:"Dia 15, às 19h · Dr. Rafael e Equipe de Suporte", itens:["Condução da Live pelo Dr. Rafael, com divulgação em tempo real das condições exclusivas no grupo."]},
+    {titulo:"Segunda Live", resp:"Dia 22 (preferencial) ou dia 29 · Dr. Rafael e Foco", itens:["Tema definido por votação do público ao final da primeira Live, para aumentar a receptividade.","Data de dia 22 é a preferida por dar mais tempo de conversão de vendas antes do fechamento do mês."]},
+    {titulo:"Crescimento orgânico contínuo", resp:"Pós-lançamento · Foco", itens:["Divulgação orgânica via WhatsApp e Instagram da comunidade para sustentar o crescimento após o uso da verba inicial de tráfego."]}
+  ],
+
+  resumo: [
+    ["Até dia 7","Prazo interno para alinhar todas as informações pendentes (fotos, textos de desconto, definição do disparo).","Felipe / Equipe"],
+    ["Dia 8","Início da divulgação: disparo inicial para a base do Rafael/Edson com o link da comunidade e início do tráfego pago.","Ana Luisa / Edson"],
+    ["Dia 13 à noite","Live teste interna, com foco no alinhamento de câmera, transmissão e roteiro com o Dr. Rafael e o Marquinhos.","Rafael / Marquinhos"],
+    ["Dia 13","Aplicação de enquete interna para definir a equipe de suporte que atuará durante a Live oficial.","Beatriz"],
+    ["Dia 15 às 19h","Live oficial de lançamento da comunidade HLS, com divulgação de condições exclusivas em tempo real.","Rafael / Equipe de Suporte"],
+    ["Dia 22 (ou 29)","Segunda Live, com tema definido por enquete ao público ao final da primeira Live.","Rafael / Foco"],
+    ["Pós-lançamento","Crescimento orgânico contínuo via divulgação no WhatsApp e Instagram da comunidade.","Foco"]
+  ],
+
+  ganttDayGroups: ["Dias 1-6","Dia 7","Dia 8","Dias 9-12","Dia 13","Dia 14","Dia 15","Dias 16-21","Dia 22","Dias 23-28","Dia 29"],
+  ganttTasks: [
+    {nome:"Alinhamento geral e definição do disparo", ativos:[0,1]},
+    {nome:"Estrutura da Live (roteiro) — Ana Luisa", ativos:[0]},
+    {nome:"Criação da comunidade no WhatsApp", ativos:[0]},
+    {nome:"Identidade visual e criativos — Gustavo", ativos:[0]},
+    {nome:"Slides (conteúdo Rafael / estilização Gustavo)", ativos:[0]},
+    {nome:"Imagem de divulgação", ativos:[0]},
+    {nome:"Landing Page", ativos:[0]},
+    {nome:"Planejamento e operacionalização de tráfego — Ana Luisa", ativos:[0,1]},
+    {nome:"Extração da lista de leads (grupo do Rafael)", ativos:[0]},
+    {nome:"Cadência de mensagens automáticas — Ana Luisa / Rafael", ativos:[0,3]},
+    {nome:"Configuração do YouTube — Marquinhos", ativos:[0]},
+    {nome:"Divulgação inicial (disparo e tráfego pago)", ativos:[2,3]},
+    {nome:"Live teste interna", ativos:[4]},
+    {nome:"Enquete da equipe de suporte", ativos:[4]},
+    {nome:"Ajustes técnicos pós-teste", ativos:[5]},
+    {nome:"Live oficial de lançamento", ativos:[6]},
+    {nome:"Acompanhamento pós-live e engajamento", ativos:[7]},
+    {nome:"Definição do tema da 2ª Live (votação)", ativos:[7]},
+    {nome:"2ª Live (dia 22 preferencial / dia 29 alternativa)", ativos:[8,10], claros:[10]},
+    {nome:"Crescimento orgânico contínuo", ativos:[7,9,10]}
+  ],
+
+  diaADia: [
+    {dia:"Dia 1", tarefas:["Kickoff interno do projeto: abertura oficial do grupo de contato Foco + Dr. Rafael.","Início da estrutura da Live (roteiro) e da criação da comunidade no WhatsApp."], resp:"Ana Luisa / Foco", thaina:["Abre e centraliza a comunicação no grupo do cliente (Foco + Rafael), para evitar dispersão de mensagens.","Solicita ao Dr. Rafael, nesse primeiro contato: foto para os materiais, currículo/bio para os textos institucionais e informações sobre o grupo médico dele para a lista de leads."]},
+    {dia:"Dia 2", tarefas:["Continuidade da identidade visual, dos criativos e da Landing Page.","Rafael inicia a produção do conteúdo dos slides."], resp:"Gustavo / Rafael", thaina:["Cobra, no grupo do cliente, o andamento da foto e do currículo do Dr. Rafael, caso ainda não tenham sido enviados.","Registra o status de cada entrega em um checklist interno."]},
+    {dia:"Dia 3", tarefas:["Definição de quem realiza o disparo pela API oficial (Foco ou Edson).","Ana Luisa aciona o Marquinhos para iniciar a aprovação do número junto à API oficial."], resp:"Foco / Edson / Ana Luisa / Marquinhos", thaina:["Registra formalmente, no grupo do cliente, a decisão tomada sobre o disparo, para alinhar expectativas de prazo.","Solicita ao Dr. Rafael o envio da lista de leads extraída do seu grupo médico."]},
+    {dia:"Dia 4", tarefas:["Recebimento e organização da lista de contatos extraída do grupo médico do Dr. Rafael.","Continuidade da produção dos slides."], resp:"Rafael / Foco", thaina:["Confirma o recebimento da lista de leads e organiza o arquivo para uso no disparo.","Verifica no grupo do cliente se a foto e o currículo do Dr. Rafael já foram enviados; caso não, reforça o pedido."]},
+    {dia:"Dia 5", tarefas:["Finalização da estilização dos slides e da imagem de divulgação do Webinar.","Início da configuração da conta do YouTube da comunidade."], resp:"Gustavo / Marquinhos", thaina:["Confirma recebimento da foto e do currículo do Dr. Rafael junto ao grupo do cliente; caso pendente, sinaliza risco de atraso.","Atualiza o checklist interno de materiais prontos."]},
+    {dia:"Dia 6", tarefas:["Revisão geral de todos os materiais: Landing Page, slides, imagem de divulgação e textos de descontos."], resp:"Foco", thaina:["Faz o checklist final de aprovação com a equipe e comunica no grupo do cliente que o dia seguinte é o prazo-limite de alinhamento.","Confirma com o Dr. Rafael a disponibilidade dele para a Live teste do dia 13."]},
+    {dia:"Dia 7", tarefas:["Prazo final de alinhamento de todas as informações pendentes."], resp:"Felipe / Equipe", thaina:["Consolida o checklist final e confirma, formalmente no grupo do cliente, que todos os materiais (foto, currículo, lista de leads, textos de desconto) estão prontos para o início da divulgação."]},
+    {dia:"Dia 8", tarefas:["Início da divulgação: disparo inicial para a base do Rafael/Edson com o link da comunidade.","Início do tráfego pago."], resp:"Ana Luisa / Edson", thaina:["Acompanha as primeiras métricas de entrada na comunidade e reporta o resultado inicial no grupo do cliente."]},
+    {dia:"Dias 9 a 12", tarefas:["Continuidade da divulgação (tráfego e disparos).","Ativação da cadência de mensagens automáticas dentro da comunidade."], resp:"Ana Luisa / Rafael", thaina:["Monitora diariamente a entrada de novos membros na comunidade e reporta os números no grupo do cliente.","Verifica se os vídeos e conteúdos do Dr. Rafael para a cadência de mensagens estão sendo entregues no prazo."]},
+    {dia:"Dia 13", tarefas:["Live teste interna, à noite, com foco em câmera, transmissão e roteiro.","Aplicação da enquete interna para formar a equipe de suporte da Live oficial."], resp:"Rafael / Marquinhos / Beatriz", thaina:["Organiza o teste, confirma a presença do Dr. Rafael e do Marquinhos e envia lembrete no grupo do cliente.","Registra os pontos de ajuste identificados durante o teste."]},
+    {dia:"Dia 14", tarefas:["Ajustes técnicos finais identificados na Live teste."], resp:"Marquinhos / Foco", thaina:["Valida, junto à equipe, se todas as pendências técnicas do teste foram resolvidas antes da Live oficial.","Confirma no grupo do cliente o roteiro final do dia 15."]},
+    {dia:"Dia 15", tarefas:["Live oficial de lançamento da comunidade HLS, às 19h.","Divulgação em tempo real das condições exclusivas no grupo, conforme a fala do Dr. Rafael."], resp:"Rafael / Equipe de Suporte", thaina:["Acompanha a Live ao vivo, garantindo fluidez na comunicação com o cliente durante a transmissão.","Registra o número final de participantes e as principais interações para o relatório pós-live."]},
+    {dia:"Dias 16 a 21", tarefas:["Engajamento pós-live e continuidade da divulgação orgânica.","Enquete de votação para definição do tema da segunda Live."], resp:"Foco / Rafael", thaina:["Consolida os resultados da primeira Live (entradas, engajamento, vendas indicadas) e apresenta ao cliente no grupo.","Confirma com o Dr. Rafael a disponibilidade para a segunda Live, no dia 22."]},
+    {dia:"Dia 22", tarefas:["Segunda Live (data preferencial), com tema definido pela votação do público."], resp:"Rafael / Foco", thaina:["Acompanha a segunda Live e reporta os resultados ao grupo do cliente."]},
+    {dia:"Dias 23 a 28", tarefas:["Crescimento orgânico contínuo da comunidade via WhatsApp e Instagram."], resp:"Foco", thaina:["Monitora a evolução orgânica da comunidade e mantém o grupo do cliente informado semanalmente."]},
+    {dia:"Dia 29", tarefas:["Data alternativa para a segunda Live, caso o dia 22 não seja utilizado."], resp:"Rafael / Foco", thaina:["Confirma com antecedência, no grupo do cliente, qual das duas datas (22 ou 29) foi efetivamente utilizada."]}
+  ],
+
+  pendencias: [
+    "Quem executa o disparo pela API oficial: Foco, pelas mãos do Marquinhos, com número dedicado, ou o próprio Edson, utilizando sua base.",
+    "Prazo de aprovação do número junto à API oficial do WhatsApp — pode variar bastante conforme o número escolhido.",
+    "Confirmação da plataforma definitiva de transmissão da Live (YouTube foi a sugestão, mas ainda não fechada).",
+    "Se uma conta nova do YouTube permite realizar Live imediatamente, sem restrição de inscritos.",
+    "Definição do usuário definitivo do Instagram da comunidade, hoje cogitado como conversão do perfil \"Foco Real\".",
+    "Confirmação de quem fará parte da equipe de suporte durante a Live, a partir da enquete interna do dia 13.",
+    "Viabilidade técnica de segmentar a comunidade em subgrupos por especialidade sem expor a lista de participantes."
+  ]
+};
+
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+/* ---- Visão Geral ---- */
+document.getElementById('visao-text').appendChild(el('p','', DATA.visao.texto));
+const visaoList = document.getElementById('visao-objetivos');
+DATA.visao.objetivos.forEach(o=>{
+  visaoList.appendChild(el('li','', `<span class="tag">${o.tag}</span>${o.texto}`));
+});
+
+/* ---- Operacional ---- */
+const opGrid = document.getElementById('op-grid');
+DATA.operacional.forEach(o=>{
+  const card = el('div','op-card');
+  card.innerHTML = `<span class="status-pill ${o.status}">${o.status}</span>
+    <div class="valor">${o.valor}</div>
+    <p><strong>${o.label}.</strong> ${o.detalhe}</p>`;
+  opGrid.appendChild(card);
+});
+
+/* ---- Equipe / Demandas ---- */
+const equipeGrid = document.getElementById('equipe-grid');
+let totalDemandas = 0;
+DATA.equipe.forEach(p=>{
+  totalDemandas += p.demandas.length;
+  const card = el('div','pessoa-card');
+  const head = el('div','pessoa-head');
+  head.innerHTML = `<div class="avatar">${p.iniciais}</div>
+    <div><div class="pessoa-nome" style="font-family:'Fraunces',serif;">${p.nome}</div>
+    <div class="pessoa-frente">${p.frente}</div></div>`;
+  card.appendChild(head);
+
+  card.appendChild(el('h4','sub','Responsabilidades'));
+  const resp = el('ul','resp-list');
+  p.responsabilidades.forEach(r=> resp.appendChild(el('li','', r)));
+  card.appendChild(resp);
+
+  card.appendChild(el('h4','sub',`Demandas ativas (${p.demandas.length})`));
+  const demandaWrap = el('div','');
+  p.demandas.forEach(d=>{
+    const row = el('div','demanda-row');
+    row.innerHTML = `<span class="txt">${d}</span>
+      <select class="status-select">
+        <option value="afazer">A fazer</option>
+        <option value="andamento">Em andamento</option>
+        <option value="concluido">Concluído</option>
+      </select>`;
+    demandaWrap.appendChild(row);
+  });
+  card.appendChild(demandaWrap);
+  equipeGrid.appendChild(card);
+});
+document.getElementById('equipe-contagem').innerHTML = `<b>${DATA.equipe.length}</b> pessoas envolvidas · <b>${totalDemandas}</b> demandas mapeadas`;
+
+document.addEventListener('change', function(ev){
+  if(ev.target.classList.contains('status-select')){
+    ev.target.classList.remove('st-andamento','st-concluido');
+    if(ev.target.value === 'andamento') ev.target.classList.add('st-andamento');
+    if(ev.target.value === 'concluido') ev.target.classList.add('st-concluido');
+  }
+});
+
+/* ---- Timeline etapas ---- */
+const timeline = document.getElementById('timeline');
+DATA.etapas.forEach((e,i)=>{
+  const wrap = el('div','etapa');
+  const ul = e.itens.map(it=>`<li>${it}</li>`).join('');
+  wrap.innerHTML = `<div class="etapa-node">${i+1}</div>
+    <div class="etapa-head"><h4>${e.titulo}</h4><span class="etapa-resp">${e.resp}</span></div>
+    <ul>${ul}</ul>`;
+  timeline.appendChild(wrap);
+});
+
+/* ---- Resumo ---- */
+const resumoTable = document.getElementById('resumo-table');
+let resumoHtml = `<tr><th>Quando</th><th>O que acontece</th><th>Responsável</th></tr>`;
+DATA.resumo.forEach(r=>{
+  resumoHtml += `<tr><td class="quando">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`;
+});
+resumoTable.innerHTML = resumoHtml;
+
+/* ---- Gantt ---- */
+const ganttTable = document.getElementById('gantt-table');
+let ganttHtml = '<tr><th>Tarefa</th>' + DATA.ganttDayGroups.map(g=>`<th>${g}</th>`).join('') + '</tr>';
+DATA.ganttTasks.forEach(t=>{
+  ganttHtml += `<tr><td class="taskname">${t.nome}</td>`;
+  DATA.ganttDayGroups.forEach((_,idx)=>{
+    if(t.ativos.includes(idx)){
+      const light = (t.claros||[]).includes(idx) ? ' light' : '';
+      ganttHtml += `<td><div class="bar${light}"></div></td>`;
+    } else {
+      ganttHtml += `<td></td>`;
+    }
+  });
+  ganttHtml += '</tr>';
+});
+ganttTable.innerHTML = ganttHtml;
+
+/* ---- Dia a dia ---- */
+const diaList = document.getElementById('dia-a-dia-list');
+DATA.diaADia.forEach(d=>{
+  const details = document.createElement('details');
+  details.className = 'dia-item';
+  const tarefasHtml = d.tarefas.map(t=>`<li>${t}</li>`).join('');
+  const thainaHtml = d.thaina.map(t=>`<li>${t}</li>`).join('');
+  details.innerHTML = `
+    <summary>
+      <div class="dia-summary-left">
+        <span class="dia-tag mono">${d.dia}</span>
+        <span class="dia-resp">${d.resp}</span>
+      </div>
+      <span class="dia-toggle">+</span>
+    </summary>
+    <div class="dia-body">
+      <div class="dia-col">
+        <h5>Tarefas do dia</h5>
+        <ul>${tarefasHtml}</ul>
+      </div>
+      <div class="dia-col thaina">
+        <h5>Monitoramento — Thaína (Account Manager)</h5>
+        <ul>${thainaHtml}</ul>
+      </div>
+    </div>`;
+  diaList.appendChild(details);
+});
+
+/* ---- Pendências ---- */
+const pendList = document.getElementById('pend-list');
+DATA.pendencias.forEach(p=>{
+  pendList.appendChild(el('li','', `<span>${p}</span>`));
+});
+
+/* ---- Nav ativo ao rolar ---- */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav.navlinks a');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const active = document.querySelector(`nav.navlinks a[href="#${entry.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
